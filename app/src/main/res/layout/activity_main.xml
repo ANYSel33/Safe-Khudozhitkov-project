@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#F5F5F5">
+
+    <!-- Заголовок -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Мониторинг сейфа"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="20dp"
+        android:textColor="#333333"/>
+
+    <!-- Статус -->
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="СТАТУС: ЗАКРЫТ"
+        android:textSize="20sp"
+        android:gravity="center"
+        android:padding="20dp"
+        android:layout_marginBottom="20dp"
+        android:background="#4CAF50"
+        android:textColor="#FFFFFF"/>
+
+    <!-- Переключатель -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginBottom="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Состояние: "
+            android:textSize="18sp"
+            android:layout_marginEnd="10dp"/>
+
+        <Switch
+            android:id="@+id/switchSafeState"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+    </LinearLayout>
+
+    <!-- Кнопки управления -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="20dp">
+
+        <Button
+            android:id="@+id/btnSimulateOpen"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Открыть"
+            android:layout_marginEnd="8dp"
+            android:background="#FF5252"
+            android:textColor="#FFFFFF"/>
+
+        <Button
+            android:id="@+id/btnSimulateClose"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Закрыть"
+            android:background="#4CAF50"
+            android:textColor="#FFFFFF"/>
+
+    </LinearLayout>
+
+    <!-- Кнопка статуса -->
+    <Button
+        android:id="@+id/btnSendStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Отправить статус"
+        android:layout_marginBottom="20dp"
+        android:background="#2196F3"
+        android:textColor="#FFFFFF"/>
+
+    <!-- Заголовок истории -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="10dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="История событий"
+            android:textSize="18sp"
+            android:textStyle="bold"/>
+
+        <ImageView
+            android:id="@+id/ivClearHistory"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:src="@android:drawable/ic_menu_delete"
+            android:background="#FF5252"
+            android:padding="5dp"/>
+
+    </LinearLayout>
+
+    <!-- Список истории -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#FFFFFF"/>
+
+</LinearLayout>
